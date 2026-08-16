@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Bitácora de Inspectores{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="{{ url_for('main.index') }}" class="brand">
+        <span class="brand-icon">🏗️</span>
+        <span>Bitácora de Campo</span>
+      </a>
+      <nav class="nav">
+        <a href="{{ url_for('main.index') }}">Inicio</a>
+        <a href="{{ url_for('main.obras') }}">Obras</a>
+        <a href="{{ url_for('main.inspectores') }}">Inspectores</a>
+        <a href="{{ url_for('main.informes') }}">Informes</a>
+        <a href="{{ url_for('main.informe_nuevo') }}" class="btn btn-primary btn-sm">+ Nuevo informe</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-group">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Bitácora Offline-First · ISFT 177 · Prácticas Profesionalizantes II</p>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

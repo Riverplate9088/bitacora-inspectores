@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Obras · Bitácora{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1>Obras</h1>
+    <p class="muted">Gestión de obras en curso y finalizadas.</p>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Nueva obra</h2>
+    <form method="post" class="form">
+      <label>
+        Nombre
+        <input type="text" name="nombre" required placeholder="Ruta Provincial 12 - Tramo Norte">
+      </label>
+      <label>
+        Ubicación
+        <input type="text" name="ubicacion" placeholder="Zona rural, km 45">
+      </label>
+      <label>
+        Fecha de inicio
+        <input type="date" name="fecha_inicio">
+      </label>
+      <button type="submit" class="btn btn-primary">Guardar obra</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Listado</h2>
+    {% if obras %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Ubicación</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for obra in obras %}
+              <tr>
+                <td>{{ obra.nombre }}</td>
+                <td>{{ obra.ubicacion or '-' }}</td>
+                <td><span class="badge">{{ obra.estado }}</span></td>
+                <td><a href="{{ url_for('main.obra_detalle', obra_id=obra.id) }}">Ver</a></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">No hay obras registradas.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
