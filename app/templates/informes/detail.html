@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Informe #{{ informe.id }} · Bitácora{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <p class="eyebrow">Informe #{{ informe.id }}</p>
+    <h1>{{ informe.obra_nombre }}</h1>
+    <p class="muted">{{ informe.fecha }} · Inspector: {{ informe.inspector_nombre }}</p>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Observación</h2>
+  <p class="observacion-text">{{ informe.observacion }}</p>
+</section>
+
+<section class="panel">
+  <h2>Imágenes adjuntas ({{ imagenes|length }})</h2>
+  {% if imagenes %}
+    <div class="gallery">
+      {% for imagen in imagenes %}
+        <figure class="gallery-item">
+          <img src="{{ url_for('main.uploads', filename=imagen.ruta_relativa) }}" alt="{{ imagen.nombre_archivo }}">
+          <figcaption>
+            <strong>{{ imagen.nombre_archivo }}</strong>
+            {% if imagen.descripcion %}
+              <span>{{ imagen.descripcion }}</span>
+            {% endif %}
+          </figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty-state">Este informe no tiene imágenes adjuntas.</p>
+  {% endif %}
+</section>
+{% endblock %}

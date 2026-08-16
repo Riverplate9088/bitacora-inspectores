@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Informes · Bitácora{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1>Informes de campo</h1>
+    <p class="muted">Historial completo de observaciones registradas offline.</p>
+  </div>
+  <a href="{{ url_for('main.informe_nuevo') }}" class="btn btn-primary">+ Nuevo informe</a>
+</section>
+
+<section class="panel">
+  <form method="get" class="search-form">
+    <input type="search" name="q" value="{{ keyword }}" placeholder="Buscar por observación...">
+    <button type="submit" class="btn btn-secondary">Buscar</button>
+  </form>
+
+  {% if informes %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Obra</th>
+            <th>Inspector</th>
+            <th>Observación</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for informe in informes %}
+            <tr>
+              <td>#{{ informe.id }}</td>
+              <td>{{ informe.fecha }}</td>
+              <td>{{ informe.obra_nombre }}</td>
+              <td>{{ informe.inspector_nombre }}</td>
+              <td>
+                <a href="{{ url_for('main.informe_detalle', informe_id=informe.id) }}">
+                  {{ informe.observacion[:100] }}{% if informe.observacion|length > 100 %}...{% endif %}
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-state">No se encontraron informes.</p>
+  {% endif %}
+</section>
+{% endblock %}
