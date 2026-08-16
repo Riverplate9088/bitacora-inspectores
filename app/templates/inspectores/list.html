@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Inspectores · Bitácora{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1>Inspectores</h1>
+    <p class="muted">Personal habilitado para registrar informes de campo.</p>
+  </div>
+</section>
+
+<div class="grid-2">
+  <section class="panel">
+    <h2>Nuevo inspector</h2>
+    <form method="post" class="form">
+      <label>
+        Nombre completo
+        <input type="text" name="nombre" required placeholder="Juan Pérez">
+      </label>
+      <label>
+        Legajo
+        <input type="text" name="legajo" required placeholder="INS-0042">
+      </label>
+      <label>
+        Especialidad
+        <input type="text" name="especialidad" placeholder="Vial / Estructuras / Seguridad">
+      </label>
+      <button type="submit" class="btn btn-primary">Guardar inspector</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Listado</h2>
+    {% if inspectores %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Legajo</th>
+              <th>Especialidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for inspector in inspectores %}
+              <tr>
+                <td>{{ inspector.nombre }}</td>
+                <td>{{ inspector.legajo }}</td>
+                <td>{{ inspector.especialidad or '-' }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="empty-state">No hay inspectores registrados.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio · Bitácora de Inspectores{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Offline-First MVP</p>
+    <h1>Bitácora de Campo para Inspectores de Obra</h1>
+    <p class="lead">
+      Registrá informes, observaciones e imágenes sin depender de internet.
+      Ideal para obras en zonas rurales sin cobertura.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('main.informe_nuevo') }}" class="btn btn-primary">Registrar informe</a>
+      <a href="{{ url_for('main.exportar') }}" class="btn btn-secondary">Exportar base .db</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h2>Estado del sistema</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-value">{{ stats.obras }}</span>
+        <span class="stat-label">Obras</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ stats.inspectores }}</span>
+        <span class="stat-label">Inspectores</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ stats.informes }}</span>
+        <span class="stat-label">Informes</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ stats.imagenes }}</span>
+        <span class="stat-label">Imágenes</span>
+      </div>
+    </div>
+    <p class="muted">Último informe: <strong>{{ stats.ultimo_informe }}</strong></p>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Últimos informes</h2>
+    <a href="{{ url_for('main.informes') }}">Ver todos</a>
+  </div>
+  {% if informes %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Obra</th>
+            <th>Inspector</th>
+            <th>Observación</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for informe in informes %}
+            <tr>
+              <td>{{ informe.fecha }}</td>
+              <td>{{ informe.obra_nombre }}</td>
+              <td>{{ informe.inspector_nombre }}</td>
+              <td>
+                <a href="{{ url_for('main.informe_detalle', informe_id=informe.id) }}">
+                  {{ informe.observacion[:80] }}{% if informe.observacion|length > 80 %}...{% endif %}
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty-state">Todavía no hay informes. Creá una obra, un inspector y registrá el primero.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <h2>Importar base de datos</h2>
+  </div>
+  <form action="{{ url_for('main.importar') }}" method="post" enctype="multipart/form-data" class="import-form">
+    <input type="file" name="archivo_db" accept=".db" required>
+    <button type="submit" class="btn btn-secondary">Importar archivo .db</button>
+  </form>
+  <p class="muted small">Útil para restaurar datos en otra máquina o sincronizar desde campo.</p>
+</section>
+{% endblock %}
