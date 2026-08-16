@@ -1,0 +1,29 @@
+services:
+  db:
+    build:
+      context: .
+      dockerfile: db/Dockerfile
+    container_name: bitacora-db
+    volumes:
+      - bitacora_data:/data
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: bitacora-app
+    ports:
+      - "5000:5000"
+    environment:
+      DATA_DIR: /data
+      DATABASE_PATH: /data/bitacora.db
+      UPLOAD_DIR: /data/uploads
+      EXPORT_DIR: /data/exports
+      FLASK_DEBUG: "0"
+    volumes:
+      - bitacora_data:/data
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  bitacora_data:
