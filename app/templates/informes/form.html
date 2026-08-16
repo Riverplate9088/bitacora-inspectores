@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Nuevo informe · Bitácora{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <div>
+    <h1>Registrar informe de campo</h1>
+    <p class="muted">Completá los datos y adjuntá fotos del estado de la obra.</p>
+  </div>
+</section>
+
+<section class="panel">
+  <form method="post" enctype="multipart/form-data" class="form" id="informe-form">
+    <label>
+      Obra
+      <select name="obra_id" required>
+        <option value="">Seleccionar obra...</option>
+        {% for obra in obras %}
+          <option value="{{ obra.id }}">{{ obra.nombre }}</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Inspector
+      <select name="inspector_id" required>
+        <option value="">Seleccionar inspector...</option>
+        {% for inspector in inspectores %}
+          <option value="{{ inspector.id }}">{{ inspector.nombre }} ({{ inspector.legajo }})</option>
+        {% endfor %}
+      </select>
+    </label>
+
+    <label>
+      Observación
+      <textarea name="observacion" rows="6" required placeholder="Describa el estado de la obra, incidencias, avances, etc."></textarea>
+    </label>
+
+    <div class="image-upload">
+      <label>Imágenes del informe</label>
+      <input type="file" name="imagenes" accept="image/*" multiple id="imagenes-input">
+      <p class="muted small">Podés adjuntar varias fotos. Se almacenan localmente en el dispositivo.</p>
+      <div id="preview-container" class="preview-grid"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar informe</button>
+  </form>
+</section>
+{% endblock %}
