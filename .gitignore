@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-journal
+.env
+.venv/
+venv/
+data/
+uploads/
+informes_exportados.csv
+*.log
+.DS_Store
+.idea/
+.vscode/
+*.save
+bitacora-inspectores/
